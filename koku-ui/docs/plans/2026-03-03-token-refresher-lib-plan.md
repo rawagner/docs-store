@@ -1,6 +1,6 @@
 # `@koku-ui/token-refresher` Implementation Plan
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
+> **For code assistant agents:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Extract the inline Keycloak token refresher into a reusable `libs/token-refresher` package with a class-based API, adaptive refresh scheduling, and a webpack `devServer.proxy` helper.
 
@@ -103,7 +103,7 @@ export {};
 
 **Step 4: Run `npm install` from repo root to register the workspace**
 
-Run: `cd /Users/jkilzi/Projects/cost-mgmt/koku-ui && npm install`
+Run: `npm install` from the repository root
 Expected: No errors, `@koku-ui/token-refresher` is recognized as a workspace.
 
 **Step 5: Commit**
@@ -807,7 +807,7 @@ rm -rf apps/koku-ui-onprem/internal/
 
 **Step 4: Run `npm install` to update lockfile**
 
-Run: `cd /Users/jkilzi/Projects/cost-mgmt/koku-ui && npm install`
+Run: `npm install` from the repository root
 
 **Step 5: Run the lib tests to confirm everything still passes**
 
