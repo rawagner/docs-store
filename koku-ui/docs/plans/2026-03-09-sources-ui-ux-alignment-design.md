@@ -89,9 +89,13 @@ or irrelevant to on-prem.
    - **OCP sources**: Read-only "Cluster Identifier" field displayed as a disabled
      `TextInput` with helper text "Value cannot be modified since it has been set
      using the API."
-4. **Check integration availability button** — Add a button matching c.rh.c appearance
-   ("Check source availability" with a refresh icon). Calls the appropriate API endpoint
-   to trigger an availability check.
+4. **Check source availability button** — Add a button matching c.rh.c appearance
+   ("Check source availability" with a refresh icon). Unlike c.rh.c which POSTs to a
+   dedicated `check_availability` endpoint, the on-prem backend computes availability
+   synchronously in the retrieve response, so the button re-fetches the source via
+   `GET /sources/{uuid}/`. A dedicated `checkingAvailability` state drives an inline
+   spinner and disables the button during the request, avoiding the full-page loading
+   indicator.
 5. **Top-right kebab menu** — Replace the explicit "Rename" and "Remove" `Button`
    components with a kebab `ActionsColumn` containing: Pause/Resume (context-sensitive),
    Rename, and Remove. This aligns with c.rh.c where the detail kebab has the same
