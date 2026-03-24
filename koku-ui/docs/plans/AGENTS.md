@@ -11,9 +11,9 @@ This directory holds **implementation plans** for numbered files (`NNNN-*.md`). 
 
 ## Migration from date-prefixed filenames
 
-Former `YYYY-MM-DD-*` artifacts under `plans/` were renamed to **`0001`–`0015`** (plans and designs mixed): order = **earliest git commit**; **same timestamp → alphabetical basename**. Design docs were later **moved to `../specs/`** as **`0002`–`0008`** (spec `0001` was already integrations); plan files kept **`0001`–`0015`** in this folder. Update cross-links to use `docs/specs/…` or `../specs/…` for design docs.
+Former `YYYY-MM-DD-*` artifacts under `plans/` were renamed to **`0001`–`0015`** (plans and designs mixed): order = **earliest git commit**; **same timestamp → alphabetical basename**. Design docs were later **moved to `../specs/`** as **`0002`–`0008`**; plan files kept **`0001`–`0015`** in this folder. The **Settings: Integrations** spec is **[`../specs/0016-settings-integrations-tab.md`](../specs/0016-settings-integrations-tab.md)** (same numeric id as its plan). Update cross-links to use `docs/specs/…` or `../specs/…` for design docs.
 
-**Next id:** **`0016`** (current high water mark `0015`). [`../specs/0001-settings-integrations-tab.md`](../specs/0001-settings-integrations-tab.md) expects the implementation plan **`0016-settings-integrations-tab.md`**. Further plans use **`0017`**, **`0018`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
+**Next id:** **`0016`** until **`0016-settings-integrations-tab.md`** exists here (current high water mark among plan files: **`0015`**). Paired spec: [`../specs/0016-settings-integrations-tab.md`](../specs/0016-settings-integrations-tab.md). After that file is added, the next plan id is **`0017`**, then **`0018`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
 
 ## Conventions
 
