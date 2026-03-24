@@ -8,7 +8,7 @@ This repository holds **koku-ui–oriented documentation** (decisions, enhanceme
 
 | Section | Path | Purpose |
 |--------|------|--------|
-| **Decisions** | [`koku-ui/docs/decisions/`](koku-ui/docs/decisions/) | Long-lived **decision logs**: what was chosen, why, rejected alternatives, constraints, open questions, and **state** (checklists, PR/branch sequence). Use for continuity across sessions and stacked PRs—not step-by-step implementation tasks. |
+| **Decisions** | [`koku-ui/docs/decisions/`](koku-ui/docs/decisions/) | **ADRs** in [MADR 4 minimal](https://github.com/adr/madr/blob/4.0.0/template/adr-template-minimal.md?plain=1) form: one architectural decision per file, required YAML frontmatter, stable ids. **Not** for execution checklists or PR sequence—use **[`plans/`](koku-ui/docs/plans/)** for that. See **[`koku-ui/docs/decisions/AGENTS.md`](koku-ui/docs/decisions/AGENTS.md)**. |
 | **RFEs** | [`koku-ui/docs/rfes/`](koku-ui/docs/rfes/) | **Requests for enhancement**: proposed work with problem/goal/solution, acceptance criteria, and **status** (`TO DO`, etc.). Stable ids (`RFE-NNNN`) and naming rules—see dedicated instructions. |
 | **Plans** | [`koku-ui/docs/plans/`](koku-ui/docs/plans/) | **Design + implementation** artifacts: **`*-design.md`** (context, architecture, product/UX intent) and matching **`*-plan.md`** (incremental tasks, file lists, agent-oriented execution). Often paired for one initiative. |
 
@@ -16,11 +16,11 @@ This repository holds **koku-ui–oriented documentation** (decisions, enhanceme
 
 ## `decisions/` — when to use
 
-- Record **durable choices** (flags, branch strategy, dependency versions) and **why** they beat alternatives.
-- Track **branch/PR order**, **constraints** (e.g. SaaS vs on-prem build), and **open questions**.
-- Maintain **state** (checkboxes) for what landed vs what is next.
-- Prefer **dated filenames** when adding a new log (e.g. `YYYY-MM-DD-<topic>.md`) so history sorts clearly.
-- Do **not** replace this with an RFE for “we might do X”; use **RFEs** for proposed enhancements and **plans** for executable breakdowns.
+- Store **ADRs only** (no mixed “living” logs here). Each file is **one** decision, body per **MADR minimal** (context, considered options, decision outcome; optional consequences).
+- **Filename:** `NNNN-<short-kebab-topic>.md` with monotonic four-digit `NNNN`. **H1:** short title **only**—the id appears **only** in the filename, not in the heading.
+- **YAML frontmatter** is **required** on every ADR (schema in **[`koku-ui/docs/decisions/AGENTS.md`](koku-ui/docs/decisions/AGENTS.md)**).
+- Put **branch/PR order**, **constraints**, **open questions**, and **implementation state** in **[`plans/`](koku-ui/docs/plans/)** (or issues), not inside ADR bodies.
+- Do **not** use an ADR for “we might do X”; use **RFEs** for proposed enhancements and **plans** for executable breakdowns.
 
 ---
 
