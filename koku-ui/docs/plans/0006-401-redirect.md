@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, axios, Jest
 
-**Design spec:** [0008-401-redirect.md](../specs/0008-401-redirect.md)
+**Design spec:** [0006-401-redirect.md](../specs/0006-401-redirect.md)
 
 ---
 
