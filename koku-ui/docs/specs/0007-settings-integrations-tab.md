@@ -10,7 +10,7 @@ plan: ../plans/0007-settings-integrations-tab.md
 
 ## Context and problem statement
 
-The on-prem Cost Management **Settings** page exposes a federated **Sources** micro-frontend as a tab. The UX should align with other settings tabs (card-wrapped content), use clearer product language (**Integrations**), and refine the source **detail** layout (summary as a left-aligned PatternFly **DataList**; rename the credentials card to **Details**). Code identifiers, API paths, and federated scope may keep `sources` naming.
+The on-prem Cost Management **Settings** page exposes a federated **Sources** micro-frontend as a tab. The UX should align with other settings tabs (card-wrapped content), use clearer product language (**Integrations**), and refine the source **detail** layout (summary as a PatternFly **compact horizontal** [`DescriptionList`](https://www.patternfly.org/components/description-list#compact-horizontal); rename the credentials card to **Details**). Code identifiers, API paths, and federated scope may keep `sources` naming.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 
 ### R3 — Source detail
 
-- **Summary** section: use **`DataList`** with left-aligned rows (label + value), replacing the horizontal **`DescriptionList`** layout.
+- **Summary** section: use PatternFly **`DescriptionList`** with **`isHorizontal`** and **`isCompact`** (official **compact horizontal** variant — [PatternFly: Description list → Compact horizontal](https://www.patternfly.org/components/description-list#compact-horizontal)). Each field remains a term + description pair (type, last availability check with refresh control, date added).
 - **Credentials** card title: rename to **Details** (via i18n message, not a hard-coded string).
 
 ## Considered options
@@ -35,25 +35,26 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 | Card wrap | **A (chosen)** Wrap MFE root in `sourcesPageWrapper.tsx` | Single place; host `settings.tsx` unchanged. |
 | Card wrap | B — Wrap in HCCM around `ScalprumComponent` | Splits presentation across packages. |
 | Card wrap | C — Remove `PageSection` usage inside MFE | Heavier refactor; defer unless padding is wrong after A. |
-| Summary | **A (chosen)** PatternFly `DataList` | Matches requirement; explicit rows/cells. |
-| Summary | B — Vertical `DescriptionList` | Rejected — spec asks for `DataList`. |
+| Summary | **A (chosen)** `DescriptionList` **compact horizontal** (`isHorizontal` + `isCompact`) | Aligns with PatternFly guidance; term/description pairs stay readable and consistent with other settings UIs. |
+| Summary | B — `DataList` for summary rows | Tried in implementation; **reverted** — list semantics and density were a poor fit; compact horizontal description list preferred. |
+| Summary | C — Multi-column / non-compact `DescriptionList` | Rejected for this surface — compact horizontal matches desired density. |
 
 ## Decision outcome
 
-- **Chosen:** MFE root **Card** wrapper (**option A**), summary as **`DataList`** (**option A**), **Integrations** naming with **broad** user-facing copy updates (**option C** from brainstorming), **Details** section title.
-- **Because:** Minimizes cross-package coupling, meets UX and component requirements, and keeps implementation scope bounded.
+- **Chosen:** MFE root **Card** wrapper (**option A**), summary as **compact horizontal `DescriptionList`** (**summary option A**), **Integrations** naming with **broad** user-facing copy updates, **Details** section title.
+- **Because:** Minimizes cross-package coupling, uses the PatternFly-recommended compact horizontal description list for key/value summary rows, and keeps implementation scope bounded.
 
 ## Affected surfaces (implementation hint)
 
 - **HCCM:** `apps/koku-ui-hccm/src/locales/messages.ts` — tab title string.
-- **Sources MFE:** `apps/koku-ui-sources/src/locales/messages.ts` — copy sweep; `sourcesPageWrapper.tsx` — `Card`; `SourceDetail.tsx` — `DataList`; `CredentialForm.tsx` — section title message.
+- **Sources MFE:** `apps/koku-ui-sources/src/locales/messages.ts` — copy sweep; `sourcesPageWrapper.tsx` — `Card`; `SourceDetail.tsx` — summary **`DescriptionList`** (`isHorizontal`, `isCompact`); `CredentialForm.tsx` — section title message.
 - **On-prem tests:** `apps/koku-ui-onprem/cypress/e2e/sources/sources.cy.ts` (and related selectors) — **Integrations** tab label.
 - **Unit tests:** Any assertions on previous strings or structure in the touched components.
 
 ## Testing expectations
 
 - Update component and E2E expectations for new labels and layout.
-- Manual check: Settings page — compare **Integrations** tab framing to **Platform projects**; open a row — summary **DataList** and **Details** card.
+- Manual check: Settings page — compare **Integrations** tab framing to **Platform projects**; open a row — summary **compact horizontal DescriptionList** and **Details** card.
 
 ## Out of scope
 

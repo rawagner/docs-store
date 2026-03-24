@@ -2,7 +2,7 @@
 
 > **For coding agents (Claude, Gemini, Copilot, etc.):** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** On the Cost Management **Settings** page, rename the federated tab to **Integrations**, wrap the Sources MFE body in a PatternFly **Card** (parity with other settings tabs), replace the source **summary** block with a left-aligned **DataList**, and rename the credentials section title to **Details** — without renaming code symbols, `scope="sources"`, routes, or API paths.
+**Goal:** On the Cost Management **Settings** page, rename the federated tab to **Integrations**, wrap the Sources MFE body in a PatternFly **Card** (parity with other settings tabs), implement the source **summary** as a PatternFly **compact horizontal** **`DescriptionList`** ([PatternFly reference](https://www.patternfly.org/components/description-list#compact-horizontal)), and rename the credentials section title to **Details** — without renaming code symbols, `scope="sources"`, routes, or API paths.
 
 **Architecture:** Copy and layout changes only. **HCCM** owns the settings tab chrome and tab label. **`koku-ui-sources`** owns list/detail UI, i18n for the MFE, and the federated entry wrapper. **On-prem Cypress** validates the tab label and critical flows.
 
@@ -55,12 +55,12 @@
 
 ---
 
-## Task 4: Source detail — summary as **DataList**
+## Task 4: Source detail — summary as **compact horizontal DescriptionList**
 
 **Files:**
-- Modify: `apps/koku-ui-sources/src/components/sourceDetail/SourceDetail.tsx` — replace the horizontal **`DescriptionList`** (or equivalent) used for the **summary** block with **`DataList`** rows (label + value), left-aligned per spec.
+- Modify: `apps/koku-ui-sources/src/components/sourceDetail/SourceDetail.tsx` — **summary** block uses **`DescriptionList`** with **`isHorizontal`** and **`isCompact`** (PatternFly “compact horizontal”). Each row: **`DescriptionListGroup`** → **`DescriptionListTerm`** + **`DescriptionListDescription`** (type, last availability check + refresh control, date added). Do **not** use **`DataList`** for this summary (superseded).
 
-**Verify:** Component/unit tests updated for DOM structure; manual open-row check.
+**Verify:** Component/unit tests updated if needed; manual open-row check against [PatternFly compact horizontal](https://www.patternfly.org/components/description-list#compact-horizontal).
 
 ---
 
@@ -76,7 +76,7 @@
 ## Task 6: Automated tests — unit + Cypress
 
 **Files:**
-- Modify: `apps/koku-ui-sources` — any tests under `src/**/__tests__` or `*.test.tsx` that assert old copy or `DescriptionList` structure for the summary.
+- Modify: `apps/koku-ui-sources` — any tests under `src/**/__tests__` or `*.test.tsx` that assert old copy or wrong DOM for the **summary** (expect compact horizontal **`DescriptionList`**, not **`DataList`**).
 - Modify: `apps/koku-ui-onprem/cypress/e2e/sources/sources.cy.ts` — tab label **Integrations**, selectors tied to old text or roles, and flows that open source detail.
 
 **Commands (adjust to repo scripts):**
@@ -88,7 +88,7 @@
 ## Task 7: Manual acceptance
 
 - Settings → **Integrations** tab: framing comparable to **Platform projects** (card).
-- Open a source: summary uses **DataList**; lower section titled **Details**.
+- Open a source: summary uses **compact horizontal DescriptionList**; lower section titled **Details**.
 - No regression: federated load, list, detail navigation, wizard entry (smoke).
 
 ---
