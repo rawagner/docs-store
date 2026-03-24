@@ -10,12 +10,15 @@
 
 Test files (`*.test.ts`, `*.test.tsx`) are excluded from the app `tsconfig.json` so production `tsc` / bundling does not typecheck tests. Those same files still need **`baseUrl`-based resolution** (e.g. `import … from 'api/entities'`). Because excluded files are not part of that project, the TypeScript language service often **does not** apply `baseUrl` to them, so `api/...` imports show as unresolved in the IDE unless authors use **relative** paths — easy to forget and inconsistent with production code.
 
+Separately, **Jest globals and Testing Library matchers** (e.g. `expect(…).toBeInTheDocument()`) rely on **type augmentations** from `jest` / `@testing-library/jest-dom`. `import '@testing-library/jest-dom'` in `test/jest.setup.js` fixes **runtime** behavior only; it does not make the language service load those typings for excluded `*.test.tsx` files. Today that forces **per-file** workarounds (e.g. `/// <reference types="@testing-library/jest-dom" />`) or inconsistent editor errors.
+
 ---
 
 ## Goal
 
 1. **Fix the root cause:** Test files participate in a TS project that shares the same `compilerOptions` / `baseUrl` / `paths` as the app, so `api/...` resolves in tests and in the editor.
 2. **Safety:** **Production sources must not** be able to import test modules as normal dependencies. Test files must not be part of the **emit** graph used for shipping code.
+3. **Test typings:** The test TS project explicitly loads Jest and Testing Library DOM matcher types via **`compilerOptions.types`** (see below) so matcher helpers typecheck in the IDE and under `tsc -p tsconfig.test.json` **without** scattering triple-slash references across test files.
 
 ---
 
@@ -32,7 +35,20 @@ Test files (`*.test.ts`, `*.test.tsx`) are excluded from the app `tsconfig.json`
 ### 2. `tsconfig.test.json` (tests + IDE)
 
 - **`extends`:** `./tsconfig.app.json` (inherits resolver settings so `api/...` matches app code).
-- **`compilerOptions`:** `"noEmit": true`.
+- **`compilerOptions`:** `"noEmit": true`, plus **`types`** so global Jest / Testing Library typings apply to the test program (preferred over per-file `/// <reference types="…" />`):
+  - Include at least **`jest`** and **`@testing-library/jest-dom`**.
+  - Add **`node`** (and any other ambient packages the test tree needs) if setup or test utilities reference Node globals and would otherwise error once `types` narrows the default `@types/*` set.
+  - Example shape (exact list per app after verification):
+
+```json
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["jest", "@testing-library/jest-dom", "node"]
+  }
+}
+```
+
 - **`include`:** e.g. `./src/**/*.test.ts`, `./src/**/*.test.tsx`, `./test/**/*.ts` (Jest setup), as needed.
 - **Optional CI:** `tsc -p tsconfig.test.json --noEmit`.
 - **VS Code / Cursor:** With **project references** (below), the TS server attaches test files to this project.
@@ -66,6 +82,7 @@ Add **`no-restricted-imports`** (or `import/no-restricted-paths`) so **non-test*
 | Requirement | Mechanism |
 |-------------|-----------|
 | Tests resolve `api/...` | `tsconfig.test.json` extends app options and includes test files. |
+| Jest / `jest-dom` matchers typecheck | `compilerOptions.types` includes `jest` and `@testing-library/jest-dom` (and `node` if needed). |
 | App code does not import tests | Test files are **excluded** from `tsconfig.app.json`; they are not part of the production program, so imports from app → `*.test.*` fail typechecking in the app project. |
 | No test code in emit | Test project uses `noEmit: true`; build uses `tsconfig.app.json` only. |
 
@@ -83,6 +100,7 @@ Add **`no-restricted-imports`** (or `import/no-restricted-paths`) so **non-test*
 ## Acceptance criteria
 
 - [ ] Opening a `*.test.ts` file in the IDE shows **no** spurious errors for `import … from 'api/…'` (same as non-test files).
+- [ ] Opening a `*.test.tsx` file shows **no** spurious errors for **`@testing-library/jest-dom`** matchers (e.g. `toBeInTheDocument`) **without** per-file `/// <reference types="@testing-library/jest-dom" />`, because **`tsconfig.test.json`** sets **`compilerOptions.types`** accordingly.
 - [ ] `tsc -p tsconfig.app.json --noEmit` passes **without** including test files in the emitted program.
 - [ ] `tsc -p tsconfig.test.json --noEmit` passes (when added).
 - [ ] Deliberately adding `import './foo.test'` from a non-test `src` file **fails** typecheck under the app project.
