@@ -8,6 +8,8 @@ plan: ../plans/0007-settings-integrations-tab.md
 
 **Implementation plan:** [0007-settings-integrations-tab.md](../plans/0007-settings-integrations-tab.md)
 
+**Related decision (R4 deferral):** [0007-defer-integrations-last-modified-until-backend-api.md](../decisions/0007-defer-integrations-last-modified-until-backend-api.md) — backend [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420); UI [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422).
+
 ## Context and problem statement
 
 The on-prem Cost Management **Settings** page exposes a federated **Sources** micro-frontend as a tab. The UX should align with other settings tabs (card-wrapped content), use clearer product language (**Integrations**), and refine the source **detail** layout (summary as a PatternFly **compact horizontal** [`DescriptionList`](https://www.patternfly.org/components/description-list#compact-horizontal); rename the credentials card to **Details**). Code identifiers, API paths, and federated scope may keep `sources` naming.
@@ -28,14 +30,14 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 - **Summary** section: use PatternFly **`DescriptionList`** with **`isHorizontal`** and **`isCompact`** (official **compact horizontal** variant — [PatternFly: Description list → Compact horizontal](https://www.patternfly.org/components/description-list#compact-horizontal)). Each field remains a term + description pair (type, last availability check with refresh control, date added).
 - **Credentials** card title: rename to **Details** (via i18n message, not a hard-coded string).
 
-### R4 — Last modified (detail summary)
+### R4 — Last modified (detail summary) — **deferred**
 
-- Show **Last modified** in the integration detail summary, matching the intent of **sources-ui** `SourceSummaryCard.js` (term **Last modified**, value from `source.updated_at` via shared date formatting).
-- **Cost Management gap:** Koku list/retrieve enriches sources with `created_timestamp` from the linked **Provider** but does **not** currently expose an `updated_at`-equivalent on the Sources API payload. **`api_sources`** has no Django `updated_at` field; **Provider** has `data_updated_timestamp` (data ingest semantics), which is not the same as “integration record last modified.”
-- **Implementation path (choose in engineering):**
-  - **R4a (preferred after spike):** Add a serialized **last modified** timestamp from the domain (e.g. new Provider field, migration, or derived rule) and document the exact semantics in API docs.
-  - **R4b (interim):** Expose an existing timestamp with an **accurate** label (e.g. “Last data update” if using `data_updated_timestamp`) — do **not** label as “Last modified” unless product agrees.
-- **UI:** Once the API field exists, add a **`DescriptionList`** row (same compact horizontal pattern as R3) and i18n; format with the same approach as **Date added** / availability timestamps.
+- **Current decision:** Do **not** show a **Last modified** row in the integration detail UI **until** the Cost Management **Sources** API exposes an **`updated_at`-equivalent** with the same intent as **console.redhat.com** / **sources-ui** (`SourceSummaryCard.js`, `detail.summary.lastModified` → **`source.updated_at`**). Rationale: avoid misleading values; **`Provider.data_updated_timestamp`** is **data ingest**, not integration record last modified, and must **not** be labeled **Last modified**.
+- **Recorded decision (ADR):** [`0007-defer-integrations-last-modified-until-backend-api.md`](../decisions/0007-defer-integrations-last-modified-until-backend-api.md)
+- **Tracking:**
+  - **Backend:** [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420) — missing **`updated_at`-equivalent** on Sources API.
+  - **UI follow-up** (add **Last modified** when unblocked): [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422).
+- **When unblocked:** **koku-ui-sources** — add a **`DescriptionList`** row with i18n **Last modified**; format like **Date added**. **Koku** — expose the field on list/detail enrichment; document semantics. Optional handling for legacy rows (**—** / empty) if product agrees.
 
 ### R5 — Wizard: OpenShift only (temporary)
 
@@ -88,8 +90,9 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 | Summary | **A (chosen)** `DescriptionList` **compact horizontal** (`isHorizontal` + `isCompact`) | Aligns with PatternFly guidance; term/description pairs stay readable and consistent with other settings UIs. |
 | Summary | B — `DataList` for summary rows | Tried in implementation; **reverted** — list semantics and density were a poor fit; compact horizontal description list preferred. |
 | Summary | C — Multi-column / non-compact `DescriptionList` | Rejected for this surface — compact horizontal matches desired density. |
-| Last modified (R4) | **A** Spike API field + honest semantics | Aligns label with data; may require **koku** migration or serializer change. |
-| Last modified (R4) | B — Relabel existing timestamp | Faster if product accepts “Last data update” (or similar). |
+| Last modified (R4) | **Deferred — omit UI row until API** | **Chosen for now** — [ADR 0007](../decisions/0007-defer-integrations-last-modified-until-backend-api.md); BE [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420); UI [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422). |
+| Last modified (R4) | **Target (when unblocked)** New **Provider** (or domain) **updated** timestamp + API + UI | Required for **Last modified** matching consoledot; **koku** migration + enrichment. |
+| Last modified (R4) | Show **`data_updated_timestamp`** as **Last modified** | **Rejected** — wrong semantics vs **sources-ui** **`updated_at`**. |
 | OCP-only wizard (R5) | **A** Filter `SOURCE_TYPES` to OCP | Reversible; single constant or feature flag for future Jira. |
 | Pause 400 (R6) | **A** Fix in **koku** (writable pause or actions) | Only path to real pause/resume. |
 | Pause 400 (R6) | B — UI disable + copy | Stops false expectation until A ships. |
@@ -103,7 +106,7 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 - **Chosen:** MFE root **Card** wrapper (**option A**), summary as **compact horizontal `DescriptionList`** (**summary option A**), **Integrations** naming with **broad** user-facing copy updates, **Details** section title, list **empty state** without plus icon and with **left-aligned** heading + description (**R10**, **empty state option A**).
 - **Because:** Minimizes cross-package coupling, uses the PatternFly-recommended compact horizontal description list for key/value summary rows, and keeps implementation scope bounded.
 
-**Extensions (this doc):** R4–R9 are **accepted requirements** for follow-on implementation; R6/R7 imply **koku** changes unless scope is explicitly reduced to UI-only mitigations. R5 is **product-scoped** until the cloud-provider Jira lands. **R10** is **MFE-only** and can ship with Phase 1.
+**Extensions (this doc):** **R4** is **deferred** (no **Last modified** row until backend API; see [ADR 0007](../decisions/0007-defer-integrations-last-modified-until-backend-api.md), [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420), [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422)). **R5–R9** are **accepted** for follow-on implementation where not blocked; R6/R7 imply **koku** changes unless scope is explicitly reduced to UI-only mitigations. R5 is **product-scoped** until the cloud-provider Jira lands. **R10** is **MFE-only** and can ship with Phase 1.
 
 ## Affected surfaces (implementation hint)
 

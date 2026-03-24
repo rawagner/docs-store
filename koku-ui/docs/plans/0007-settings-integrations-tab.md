@@ -107,7 +107,7 @@
 
 ## Phase 2 — Filters, chips, pagination, OCP-only, pause, last modified
 
-**Design spec:** R4–R9 in [0007-settings-integrations-tab.md](../specs/0007-settings-integrations-tab.md).
+**Design spec:** R5–R9 and deferred **R4** in [0007-settings-integrations-tab.md](../specs/0007-settings-integrations-tab.md) (R4: [ADR 0007](../decisions/0007-defer-integrations-last-modified-until-backend-api.md), BE [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420), UI [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422)).
 
 **Dependency note:** Tasks **10** (pause) and **11** (status filters) require **koku** API work unless explicitly descoped to UI mitigation only.
 
@@ -124,18 +124,18 @@
 
 ---
 
-## Task 9: Detail summary — **Last modified** (UI + API)
+## Task 9: Detail summary — **Last modified** (**deferred**)
 
-**Spike (koku + product):** Confirm which timestamp backs “Last modified” (new field vs `data_updated_timestamp` with different label).
+**Status:** **Do not implement** the **Last modified** row until the **Sources** API exposes an **`updated_at`-equivalent**. **Backend:** [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420). **UI follow-up:** [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422). Decision: [ADR 0007 — defer Last modified until backend API](../decisions/0007-defer-integrations-last-modified-until-backend-api.md). Spec **R4** matches this deferral.
 
-**Files (koku, if R4a):**
-- Add serializer + `ProviderManager` getter + list/retrieve enrichment for chosen field; tests in `koku/sources/test/api/`.
+**When unblocked — Files (koku):**
+- Add serializer + `ProviderManager` getter + list/retrieve enrichment for the new field; tests in `koku/sources/test/api/`.
 
-**Files (koku-ui):**
-- Modify: `apps/koku-ui-sources/src/typings/source.ts` — optional field for last modified.
-- Modify: `apps/koku-ui-sources/src/components/sourceDetail/SourceDetail.tsx` — new `DescriptionList` row; i18n in `messages.ts`.
+**When unblocked — Files (koku-ui):**
+- Modify: `apps/koku-ui-sources/src/typings/source.ts` — field for last modified / `updated_at`.
+- Modify: `apps/koku-ui-sources/src/components/sourceDetail/SourceDetail.tsx` — new `DescriptionList` row; i18n **Last modified** in `messages.ts`.
 
-**Verify:** Manual compare with sources-ui intent; empty/unlinked provider states handled.
+**Verify (when unblocked):** Manual compare with sources-ui intent; empty/unlinked provider states handled per product.
 
 ---
 
@@ -195,5 +195,5 @@
 ## Definition of done
 
 - **Phase 1:** Tasks **1–7** and **3a** complete; design spec **R1–R3** and **R10** satisfied.
-- **Phase 2:** Tasks **8–14** complete per agreed descoping (full stack vs UI-only mitigations for pause/filters); design spec **R4–R9** satisfied or explicitly deferred with issue links.
+- **Phase 2:** Tasks **8–14** complete per agreed descoping (full stack vs UI-only mitigations for pause/filters); design spec **R5–R9** satisfied or deferred; **R4** remains **deferred** ([ADR 0007](../decisions/0007-defer-integrations-last-modified-until-backend-api.md), [FLPATH-3420](https://redhat.atlassian.net/browse/FLPATH-3420), [FLPATH-3422](https://redhat.atlassian.net/browse/FLPATH-3422)) — **Task 9** not required for Phase 2 done until unblocked.
 - Tests green; out-of-scope items untouched unless filed separately.
