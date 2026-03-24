@@ -1,6 +1,6 @@
 # Close DDF Mapping Gaps -- Design
 
-**Implementation plan:** [0010-close-ddf-mapping-gaps-plan.md](../plans/0010-close-ddf-mapping-gaps-plan.md)
+**Implementation plan:** [0010-close-ddf-mapping-gaps.md](../plans/0010-close-ddf-mapping-gaps.md)
 
 ## Problem
 
@@ -89,7 +89,7 @@ indicator.
 The current `FormTemplate` is a bare passthrough (`<>{formFields}</>`). Wrap in
 a form element for proper HTML semantics. The initial implementation used a
 plain `<form>`; this was later upgraded to PF6's `<Form>` component in the PF6
-form consistency effort (see [0007 PF6 form consistency design](./0007-pf6-form-consistency-design.md)).
+form consistency effort (see [0007 PF6 form consistency design](./0007-pf6-form-consistency.md)).
 
 **Modified files:**
 

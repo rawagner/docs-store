@@ -5,7 +5,7 @@
 **Branch:** `FLPATH-3412` (off `FLPATH-2976`)
 **Status:** Approved
 
-**Implementation plan:** [0014-401-redirect-plan.md](../plans/0014-401-redirect-plan.md)
+**Implementation plan:** [0014-401-redirect.md](../plans/0014-401-redirect.md)
 
 ## Problem
 

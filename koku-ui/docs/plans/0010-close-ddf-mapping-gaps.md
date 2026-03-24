@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, PatternFly 6, DDF 4.x, Jest + @testing-library/react, axios.
 
-**Design spec:** [0006-close-ddf-mapping-gaps-design.md](../specs/0006-close-ddf-mapping-gaps-design.md)
+**Design spec:** [0006-close-ddf-mapping-gaps.md](../specs/0006-close-ddf-mapping-gaps.md)
 
 **All paths are relative to:** `apps/koku-ui-sources/src/`
 
@@ -43,7 +43,7 @@ const FormTemplate: React.FC<any> = ({ formFields }) => {
 ```
 
 > **Note:** This `<form>` wrapper was later upgraded to PF6's `<Form>` component
-> in the PF6 form consistency plan (`0012-pf6-form-consistency-plan.md`).
+> in the PF6 form consistency plan (`0012-pf6-form-consistency.md`).
 
 **Step 2: Add crossroads to wizard schema**
 

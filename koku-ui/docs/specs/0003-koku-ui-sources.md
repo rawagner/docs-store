@@ -5,7 +5,7 @@
 **Epic**: FLPATH-2912 (CoP - Sources/Integration for on-prem)
 **Branch**: `FLPATH-2976`
 
-**Implementation plan:** [0004-koku-ui-sources-plan.md](../plans/0004-koku-ui-sources-plan.md)
+**Implementation plan:** [0004-koku-ui-sources.md](../plans/0004-koku-ui-sources.md)
 
 ## Summary
 

@@ -4,7 +4,7 @@
 **Date:** 2026-03-09
 **Status:** Approved
 
-**Implementation plan:** [0008-persist-user-preferences-plan.md](../plans/0008-persist-user-preferences-plan.md)
+**Implementation plan:** [0008-persist-user-preferences.md](../plans/0008-persist-user-preferences.md)
 
 ## Problem
 

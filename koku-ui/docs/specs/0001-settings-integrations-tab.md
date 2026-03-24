@@ -1,12 +1,12 @@
 ---
 status: accepted
 date: 2026-03-24
-plan: ../plans/0016-settings-integrations-tab-plan.md
+plan: ../plans/0016-settings-integrations-tab.md
 ---
 
 # Settings: Integrations tab (design)
 
-**Implementation plan:** [0016-settings-integrations-tab-plan.md](../plans/0016-settings-integrations-tab-plan.md) (file to be added when work starts; also in YAML frontmatter).
+**Implementation plan:** [0016-settings-integrations-tab.md](../plans/0016-settings-integrations-tab.md) (file to be added when work starts; also in YAML frontmatter).
 
 ## Context and problem statement
 
@@ -63,7 +63,7 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 
 ## Documentation conventions (maintainer preference)
 
-New **design specs** live under **`docs/specs/`** as `NNNN-<topic>-design.md`. New **implementation plans** live under **`docs/plans/`** as `NNNN-<topic>-plan.md`. Use a **four-digit running counter** per directory (**no date prefix**). See [`../AGENTS.md`](../AGENTS.md).
+New **design specs** live under **`docs/specs/`** as `NNNN-<topic>.md`. New **implementation plans** live under **`docs/plans/`** as `NNNN-<topic>.md`. Use a **four-digit running counter** per directory (**no date prefix**); the folder distinguishes spec from plan. See [`../AGENTS.md`](../AGENTS.md).
 
 ### Consequences
 
