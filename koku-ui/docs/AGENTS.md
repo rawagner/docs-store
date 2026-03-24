@@ -13,7 +13,7 @@ This tree holds **decisions**, **RFEs**, **design specs**, and **implementation 
 - **Purpose:** Executable implementation breakdown (tasks, file paths, test notes). **Numbered files here are implementation plans**; design intent lives in **`specs/`**. Link to the paired spec with `../specs/NNNN-<slug>.md` or `docs/specs/…` from prose. Spec and plan **ids may differ**; link explicitly.
 - **Filename:** `NNNN-<short-kebab-topic>.md` — **no date prefix** (the **`plans/`** folder implies an implementation plan).
 - **Next id:** List `docs/plans/[0-9][0-9][0-9][0-9]-*.md`, take **max + 1**. See [`plans/AGENTS.md`](plans/AGENTS.md).
-- **History:** Legacy `YYYY-MM-DD-*` rows were renamed to `0001`–`0015`; design docs from that set now live under **`specs/`** as `0002`–`0008`. **Settings: Integrations** is spec **`0016-settings-integrations-tab.md`** (paired with plan **`0016`**).
+- **History:** Legacy `YYYY-MM-DD-*` rows were renamed to `0001`–`0015`; design docs from that set now live under **`specs/`** as `0002`–`0008`. **Settings: Integrations** is spec **`0007-settings-integrations-tab.md`** (paired with plan **`0007`**).
 
 ## Other folders
 
