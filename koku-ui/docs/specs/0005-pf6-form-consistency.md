@@ -4,7 +4,7 @@
 **Status:** Approved
 **Scope:** `apps/koku-ui-sources`
 
-**Implementation plan:** [0012-pf6-form-consistency.md](../plans/0012-pf6-form-consistency.md)
+**Implementation plan:** [0005-pf6-form-consistency.md](../plans/0005-pf6-form-consistency.md)
 
 ## Problem
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** React, PatternFly 6 (`@patternfly/react-core`), `@data-driven-forms/react-form-renderer`
 
-**Design spec:** [0007-pf6-form-consistency.md](../specs/0007-pf6-form-consistency.md)
+**Design spec:** [0005-pf6-form-consistency.md](../specs/0005-pf6-form-consistency.md)
 
 ---
 
