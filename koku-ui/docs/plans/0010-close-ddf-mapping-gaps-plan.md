@@ -8,6 +8,8 @@
 
 **Tech Stack:** React 18, TypeScript, PatternFly 6, DDF 4.x, Jest + @testing-library/react, axios.
 
+**Design spec:** [0006-close-ddf-mapping-gaps-design.md](../specs/0006-close-ddf-mapping-gaps-design.md)
+
 **All paths are relative to:** `apps/koku-ui-sources/src/`
 
 **Run tests with:** `cd apps/koku-ui-sources && npx jest --no-cache <path>` (from the `koku-ui` repo root)

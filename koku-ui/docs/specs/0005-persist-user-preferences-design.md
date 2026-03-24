@@ -4,6 +4,8 @@
 **Date:** 2026-03-09
 **Status:** Approved
 
+**Implementation plan:** [0008-persist-user-preferences-plan.md](../plans/0008-persist-user-preferences-plan.md)
+
 ## Problem
 
 Several UI state values in the on-prem Cost Management deployment reset on every page refresh:

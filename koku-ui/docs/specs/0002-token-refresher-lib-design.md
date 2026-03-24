@@ -4,6 +4,8 @@
 **Branch:** `feat/token-refresher-lib` (off `main`)
 **Status:** Approved
 
+**Implementation plan:** [0002-token-refresher-lib-plan.md](../plans/0002-token-refresher-lib-plan.md)
+
 ## Problem
 
 The `koku-ui-onprem` app contains a Keycloak JWT token refresher embedded in

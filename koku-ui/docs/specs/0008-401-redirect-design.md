@@ -5,6 +5,8 @@
 **Branch:** `FLPATH-3412` (off `FLPATH-2976`)
 **Status:** Approved
 
+**Implementation plan:** [0014-401-redirect-plan.md](../plans/0014-401-redirect-plan.md)
+
 ## Problem
 
 When a user's authentication token expires while using the on-prem Cost

@@ -8,6 +8,8 @@
 
 **Tech Stack:** TypeScript, axios, Jest
 
+**Design spec:** [0008-401-redirect-design.md](../specs/0008-401-redirect-design.md)
+
 ---
 
 ### Task 1: Add 401 response interceptor to koku-ui-hccm

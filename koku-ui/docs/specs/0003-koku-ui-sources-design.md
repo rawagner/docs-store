@@ -5,6 +5,8 @@
 **Epic**: FLPATH-2912 (CoP - Sources/Integration for on-prem)
 **Branch**: `FLPATH-2976`
 
+**Implementation plan:** [0004-koku-ui-sources-plan.md](../plans/0004-koku-ui-sources-plan.md)
+
 ## Summary
 
 A new micro frontend (`koku-ui-sources`) that allows on-prem users to define and manage

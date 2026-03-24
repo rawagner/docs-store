@@ -4,6 +4,8 @@
 **Status:** Approved
 **Scope:** `apps/koku-ui-sources`
 
+**Implementation plan:** [0012-pf6-form-consistency-plan.md](../plans/0012-pf6-form-consistency-plan.md)
+
 ## Problem
 
 Form labels and helper text render inconsistently with PatternFly 6 conventions. The root cause is that the DDF `FormTemplate` uses a plain HTML `<form>` element instead of PF6's `Form` component. Without the `.pf-v6-c-form` class on the parent, PF6's CSS variable cascade for `FormGroup` children (label font size/weight, group gap, helper text margins) does not activate.

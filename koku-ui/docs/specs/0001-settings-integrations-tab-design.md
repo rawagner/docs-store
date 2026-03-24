@@ -6,6 +6,8 @@ plan: ../plans/0016-settings-integrations-tab-plan.md
 
 # Settings: Integrations tab (design)
 
+**Implementation plan:** [0016-settings-integrations-tab-plan.md](../plans/0016-settings-integrations-tab-plan.md) (file to be added when work starts; also in YAML frontmatter).
+
 ## Context and problem statement
 
 The on-prem Cost Management **Settings** page exposes a federated **Sources** micro-frontend as a tab. The UX should align with other settings tabs (card-wrapped content), use clearer product language (**Integrations**), and refine the source **detail** layout (summary as a left-aligned PatternFly **DataList**; rename the credentials card to **Details**). Code identifiers, API paths, and federated scope may keep `sources` naming.

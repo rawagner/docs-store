@@ -10,7 +10,7 @@
 
 **Jira:** [FLPATH-3413](https://issues.redhat.com/browse/FLPATH-3413)
 
-**Design:** `docs/specs/0005-persist-user-preferences-design.md`
+**Design spec:** [0005-persist-user-preferences-design.md](../specs/0005-persist-user-preferences-design.md)
 
 ---
 

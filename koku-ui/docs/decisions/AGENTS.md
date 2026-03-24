@@ -25,7 +25,7 @@ This directory holds **ADRs** (architecture decision records) for koku-ui docume
    - `## Decision Outcome` — chosen option named and **because** …
    - `### Consequences` (optional) — good/bad bullets
 
-6. **Do not** put PR checklists, branch order, open questions, or implementation state in the ADR; use **[`../plans/`](../plans/)** or issues.
+6. **Do not** put PR checklists, branch order, open questions, or implementation state in the ADR; use **[`../plans/`](../plans/)** (implementation), **[`../specs/`](../specs/)** (design intent paired with a plan), or issues.
 
 ## When editing an existing ADR
 
