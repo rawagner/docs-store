@@ -87,7 +87,7 @@ indicator.
 The current `FormTemplate` is a bare passthrough (`<>{formFields}</>`). Wrap in
 a form element for proper HTML semantics. The initial implementation used a
 plain `<form>`; this was later upgraded to PF6's `<Form>` component in the PF6
-form consistency effort (see `2026-03-09-pf6-form-consistency-design.md`).
+form consistency effort (see `0011-pf6-form-consistency-design.md`).
 
 **Modified files:**
 

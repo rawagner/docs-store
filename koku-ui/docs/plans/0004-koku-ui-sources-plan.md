@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, PatternFly 6, Redux Toolkit, react-intl, react-router-dom 6, @data-driven-forms/react-form-renderer, MSW, Webpack 5, DynamicRemotePlugin (Scalprum).
 
-**Design Doc:** `docs/plans/2026-03-08-koku-ui-sources-design.md`
+**Design Doc:** `docs/plans/0003-koku-ui-sources-design.md`
 
 ---
 

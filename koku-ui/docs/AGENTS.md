@@ -10,10 +10,10 @@ This tree holds **decisions**, **RFEs**, **design specs**, and **implementation 
 
 ## Plans (`docs/plans/`)
 
-- **Purpose:** Executable implementation breakdown (tasks, file paths, test notes). Often pairs with a spec in `docs/specs/` **with the same `NNNN`** and matching slug.
-- **Filename:** `NNNN-<short-kebab-topic>-plan.md` — same **running counter** rule, **no date prefix** for **new** files.
+- **Purpose:** Executable implementation breakdown (tasks, file paths, test notes). Often pairs with a spec in `docs/specs/` **with the same `NNNN`** and matching slug when both are created together; if numbers diverge (e.g. spec `0001` links to plan `0016`), link explicitly in frontmatter.
+- **Filename:** `NNNN-<short-kebab-topic>-plan.md` — same **running counter** rule, **no date prefix**.
 - **Next id:** List `docs/plans/[0-9][0-9][0-9][0-9]-*.md`, take **max + 1**. See [`plans/AGENTS.md`](plans/AGENTS.md).
-- **Legacy:** Older files may use a `YYYY-MM-DD-` date prefix; do **not** rename them unless asked. New work follows `NNNN-`.
+- **History:** Former `YYYY-MM-DD-*` plan files were renamed to `0001`–`0015` (git-first-commit order, alphabetical tie-break). Do not reintroduce date prefixes.
 
 ## Other folders
 

@@ -41,7 +41,7 @@ const FormTemplate: React.FC<any> = ({ formFields }) => {
 ```
 
 > **Note:** This `<form>` wrapper was later upgraded to PF6's `<Form>` component
-> in the PF6 form consistency plan (`2026-03-09-pf6-form-consistency-plan.md`).
+> in the PF6 form consistency plan (`0012-pf6-form-consistency-plan.md`).
 
 **Step 2: Add crossroads to wizard schema**
 

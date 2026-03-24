@@ -9,9 +9,11 @@ This directory holds **implementation plans** (ordered tasks, files to touch, ve
 3. **Title:** H1 should name the plan; id stays in the filename only.
 4. **Link** to the matching design spec in `../specs/` when one exists.
 
-## Legacy date-prefixed files
+## Migration from date-prefixed filenames
 
-Existing files named `YYYY-MM-DD-*.md` remain valid historical artifacts. **New** plans use `NNNN-` only unless a maintainer explicitly chooses to rename legacy files.
+Former `YYYY-MM-DD-*` plans were renamed to **`0001`–`0015`**: order = **earliest git commit** touching the file; **same timestamp → alphabetical basename** (e.g. `…-design.md` before `…-plan.md` for token-refresher and koku-ui-sources).
+
+**Next id:** **`0016`** (current high water mark `0015`). [`../specs/0001-settings-integrations-tab-design.md`](../specs/0001-settings-integrations-tab-design.md) expects the implementation plan **`0016-settings-integrations-tab-plan.md`**. Further plans use **`0017`**, **`0018`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
 
 ## Conventions
 

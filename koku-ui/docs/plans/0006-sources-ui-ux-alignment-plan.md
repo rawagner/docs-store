@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 18, TypeScript, PatternFly 6, Redux Toolkit, react-intl, @data-driven-forms/react-form-renderer
 
-**Design doc:** `docs/plans/2026-03-09-sources-ui-ux-alignment-design.md`
+**Design doc:** `docs/plans/0005-sources-ui-ux-alignment-design.md`
 
 **Base path:** `apps/koku-ui-sources/`
 

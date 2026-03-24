@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-03-24
-plan: ../plans/0001-settings-integrations-tab-plan.md
+plan: ../plans/0016-settings-integrations-tab-plan.md
 ---
 
 # Settings: Integrations tab (design)

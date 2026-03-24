@@ -15,8 +15,8 @@
 
 ## Related plans / design
 
-- [`2026-03-08-koku-ui-sources-plan.md`](2026-03-08-koku-ui-sources-plan.md) — primary implementation plan
-- [`2026-03-08-koku-ui-sources-design.md`](2026-03-08-koku-ui-sources-design.md) — design pairing
+- [`0004-koku-ui-sources-plan.md`](0004-koku-ui-sources-plan.md) — primary implementation plan
+- [`0003-koku-ui-sources-design.md`](0003-koku-ui-sources-design.md) — design pairing
 
 ## Branch / PR sequence
 

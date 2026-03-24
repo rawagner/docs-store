@@ -12,7 +12,7 @@ is consumed at webpack startup via `ts-node -O '{"module":"commonjs"}'`, which r
 CJS-compatible module loading. Node's test runner still works — it detects ESM syntax
 automatically (with a harmless `MODULE_TYPELESS_PACKAGE_JSON` warning).
 
-**Design doc:** `docs/plans/2026-03-03-token-refresher-lib-design.md`
+**Design doc:** `docs/plans/0001-token-refresher-lib-design.md`
 
 ---
 
