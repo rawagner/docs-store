@@ -6,7 +6,7 @@ plan: ../plans/0007-settings-integrations-tab.md
 
 # Settings: Integrations tab (design)
 
-**Implementation plan:** [0007-settings-integrations-tab.md](../plans/0007-settings-integrations-tab.md) (file to be added when work starts; also in YAML frontmatter).
+**Implementation plan:** [0007-settings-integrations-tab.md](../plans/0007-settings-integrations-tab.md)
 
 ## Context and problem statement
 

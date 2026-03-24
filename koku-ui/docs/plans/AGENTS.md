@@ -13,7 +13,7 @@ This directory holds **implementation plans** for numbered files (`NNNN-*.md`). 
 
 Former `YYYY-MM-DD-*` artifacts under `plans/` were renamed to **`0001`–`0015`** (plans and designs mixed): order = **earliest git commit**; **same timestamp → alphabetical basename**. Design docs were later **moved to `../specs/`** as **`0002`–`0008`**; plan files kept **`0001`–`0015`** in this folder. The **Settings: Integrations** spec is **[`../specs/0007-settings-integrations-tab.md`](../specs/0007-settings-integrations-tab.md)** (same numeric id as its plan **`0007`**). Update cross-links to use `docs/specs/…` or `../specs/…` for design docs.
 
-**Next id:** **`0007`** until **`0007-settings-integrations-tab.md`** exists here (current high water mark among plan files in this tree: **`0006`**). Paired spec: [`../specs/0007-settings-integrations-tab.md`](../specs/0007-settings-integrations-tab.md). After that file is added, the next plan id is **`0008`**, then **`0009`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
+**Next id:** **`0008`** (current high water mark among plan files in this tree: **`0007`** — **Settings: Integrations**). Paired spec: [`../specs/0007-settings-integrations-tab.md`](../specs/0007-settings-integrations-tab.md). Further plans use **`0009`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
 
 ## Conventions
 
