@@ -10,10 +10,10 @@ This tree holds **decisions**, **RFEs**, **design specs**, and **implementation 
 
 ## Plans (`docs/plans/`)
 
-- **Purpose:** Executable implementation breakdown (tasks, file paths, test notes). Often pairs with a spec in `docs/specs/` **with the same `NNNN`** and matching slug when both are created together; if numbers diverge (e.g. spec `0001` links to plan `0016`), link explicitly in frontmatter.
-- **Filename:** `NNNN-<short-kebab-topic>-plan.md` — same **running counter** rule, **no date prefix**.
+- **Purpose:** Executable implementation breakdown (tasks, file paths, test notes). **Numbered files here are `*-plan.md` only**; design lives in **`specs/`**. Link to the design with `../specs/NNNN-…-design.md` or `docs/specs/…` from prose. Spec and plan **ids may differ**; link explicitly.
+- **Filename:** `NNNN-<short-kebab-topic>-plan.md` — **no date prefix**.
 - **Next id:** List `docs/plans/[0-9][0-9][0-9][0-9]-*.md`, take **max + 1**. See [`plans/AGENTS.md`](plans/AGENTS.md).
-- **History:** Former `YYYY-MM-DD-*` plan files were renamed to `0001`–`0015` (git-first-commit order, alphabetical tie-break). Do not reintroduce date prefixes.
+- **History:** Legacy `YYYY-MM-DD-*` rows were renamed to `0001`–`0015`; `*-design.md` from that set now live under **`specs/`** as `0002`–`0008`.
 
 ## Other folders
 
@@ -24,4 +24,4 @@ This tree holds **decisions**, **RFEs**, **design specs**, and **implementation 
 
 ## Pairing specs and plans
 
-For one initiative, prefer **the same number** in both folders, e.g. `specs/0007-foo-design.md` and `plans/0007-foo-plan.md`, with aligned kebab slugs.
+Prefer **aligned kebab slugs** and **explicit links** between `specs/*-design.md` and `plans/*-plan.md`. **Same `NNNN` in both folders** when you add them together; otherwise the counters are independent (link in frontmatter or body).

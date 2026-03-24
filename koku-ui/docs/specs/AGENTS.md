@@ -11,5 +11,6 @@ This directory holds **design specs** for koku-ui (context, UX/API intent, copy 
 
 ## Conventions
 
-- Prefer pairing with `docs/plans/NNNN-<same-slug>-plan.md` when both exist.
+- Link the paired implementation plan from frontmatter or the body (`../plans/NNNN-<slug>-plan.md`). **Spec id and plan id may differ** (e.g. spec `0004` / plan `0006`); use explicit paths.
+- **Next id after the design migration:** highest spec file is **`0008`**; the next new spec is **`0009`**.
 - Repo-wide overview: [`../AGENTS.md`](../AGENTS.md).

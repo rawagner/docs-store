@@ -1,6 +1,6 @@
 # Agent instructions: `docs/plans`
 
-This directory holds **implementation plans** (ordered tasks, files to touch, verification). Product/design intent for the same initiative should live in [`../specs/`](../specs/AGENTS.md) when documented.
+This directory holds **implementation plans** (`*-plan.md` only for numbered files). **Design specs** live in [`../specs/`](../specs/AGENTS.md); link them from the matching plan.
 
 ## When adding a new plan
 
@@ -11,7 +11,7 @@ This directory holds **implementation plans** (ordered tasks, files to touch, ve
 
 ## Migration from date-prefixed filenames
 
-Former `YYYY-MM-DD-*` plans were renamed to **`0001`–`0015`**: order = **earliest git commit** touching the file; **same timestamp → alphabetical basename** (e.g. `…-design.md` before `…-plan.md` for token-refresher and koku-ui-sources).
+Former `YYYY-MM-DD-*` artifacts under `plans/` were renamed to **`0001`–`0015`** (plans and designs mixed): order = **earliest git commit**; **same timestamp → alphabetical basename**. The **`*-design.md`** files were later **moved to `../specs/`** as **`0002`–`0008`** (spec `0001` was already integrations); plan files kept **`0001`–`0015`** in this folder. Update cross-links to use `docs/specs/…` or `../specs/…` for design docs.
 
 **Next id:** **`0016`** (current high water mark `0015`). [`../specs/0001-settings-integrations-tab-design.md`](../specs/0001-settings-integrations-tab-design.md) expects the implementation plan **`0016-settings-integrations-tab-plan.md`**. Further plans use **`0017`**, **`0018`**, … (always **max four-digit prefix + 1** among `NNNN-*.md` files).
 
