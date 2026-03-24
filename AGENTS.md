@@ -10,7 +10,8 @@ This repository holds **koku-ui–oriented documentation** (decisions, enhanceme
 |--------|------|--------|
 | **Decisions** | [`koku-ui/docs/decisions/`](koku-ui/docs/decisions/) | **ADRs** in [MADR 4 minimal](https://github.com/adr/madr/blob/4.0.0/template/adr-template-minimal.md?plain=1) form: one architectural decision per file, required YAML frontmatter, stable ids. **Not** for execution checklists or PR sequence—use **[`plans/`](koku-ui/docs/plans/)** for that. See **[`koku-ui/docs/decisions/AGENTS.md`](koku-ui/docs/decisions/AGENTS.md)**. |
 | **RFEs** | [`koku-ui/docs/rfes/`](koku-ui/docs/rfes/) | **Requests for enhancement**: proposed work with problem/goal/solution, acceptance criteria, and **status** (`TO DO`, etc.). Stable ids (`RFE-NNNN`) and naming rules—see dedicated instructions. |
-| **Plans** | [`koku-ui/docs/plans/`](koku-ui/docs/plans/) | **Design + implementation** artifacts: **`*-design.md`** (context, architecture, product/UX intent) and matching **`*-plan.md`** (incremental tasks, file lists, agent-oriented execution). Often paired for one initiative. |
+| **Specs** | [`koku-ui/docs/specs/`](koku-ui/docs/specs/) | **Design specs** (product/UX intent, copy rules, boundaries). Filenames: **`NNNN-<topic>-design.md`** (four-digit counter, **no date prefix**). See **[`koku-ui/docs/specs/AGENTS.md`](koku-ui/docs/specs/AGENTS.md)** and **[`koku-ui/docs/AGENTS.md`](koku-ui/docs/AGENTS.md)**. |
+| **Plans** | [`koku-ui/docs/plans/`](koku-ui/docs/plans/) | **Implementation plans** (`NNNN-<topic>-plan.md`): ordered tasks, file lists, agent-oriented execution. Pair with **`specs/`** using the **same `NNNN`** when both exist. **New** files use a running counter (**no date prefix**); legacy `YYYY-MM-DD-*` files remain. See **[`koku-ui/docs/plans/AGENTS.md`](koku-ui/docs/plans/AGENTS.md)**. |
 
 ---
 
@@ -31,12 +32,16 @@ This repository holds **koku-ui–oriented documentation** (decisions, enhanceme
 
 ---
 
+## `specs/` — when to use
+
+- **Design specs** for an initiative: context, requirements, considered options, decision—**what** and **why** (not ADR-formal; use **`decisions/`** for single ADRs).
+- **Filename:** `NNNN-<short-kebab-topic>-design.md` per **[`koku-ui/docs/specs/AGENTS.md`](koku-ui/docs/specs/AGENTS.md)**.
+
 ## `plans/` — when to use
 
-- **Design docs** (`*-design.md`): problem context, architecture, UX, links to related systems—**what** and **why**.
-- **Implementation plans** (`*-plan.md`): ordered tasks/increments, paths to create/edit, often with agent execution hints—**how** to build it.
-- Link design ↔ plan in the doc headers when both exist.
-- Filenames often include a **date prefix** for ordering; keep naming consistent within a pair (`…-plan` / `…-design` sharing the same stem).
+- **Implementation plans** (`NNNN-<topic>-plan.md`): ordered tasks/increments, paths to create/edit, often with agent execution hints—**how** to build it.
+- Link plan ↔ spec in the doc headers when both exist.
+- **New** artifacts: **four-digit `NNNN`** and matching slug between `specs/` and `plans/`; **no date prefix**. Older **`YYYY-MM-DD-*`** plan files are legacy only.
 
 ---
 
