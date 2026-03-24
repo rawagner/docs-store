@@ -4,7 +4,7 @@
 **Branch:** `feat/token-refresher-lib` (off `main`)
 **Status:** Approved
 
-**Implementation plan:** [0002-token-refresher-lib.md](../plans/0002-token-refresher-lib.md)
+**Implementation plan:** [0001-token-refresher-lib.md](../plans/0001-token-refresher-lib.md)
 
 ## Problem
 
