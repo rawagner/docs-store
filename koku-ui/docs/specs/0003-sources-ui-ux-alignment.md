@@ -4,7 +4,7 @@
 **Jira**: FLPATH-2976
 **Prerequisite:** Initial `koku-ui-sources` implementation (see [0002 koku-ui-sources design](./0002-koku-ui-sources.md)).
 
-**Implementation plan:** [0004-sources-ui-ux-alignment.md](../plans/0004-sources-ui-ux-alignment.md)
+**Implementation plan:** [0003-sources-ui-ux-alignment.md](../plans/0003-sources-ui-ux-alignment.md)
 
 ## Summary
 
