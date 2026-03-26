@@ -12,5 +12,5 @@ This directory holds **design specs** for koku-ui (context, UX/API intent, copy 
 ## Conventions
 
 - Link the paired implementation plan from frontmatter or the body (`../plans/NNNN-<slug>.md`). **Spec id and plan id may match** (e.g. spec `0001` / plan `0001`, spec `0002` / plan `0002`, spec `0003` / plan `0003`, spec `0007` / plan `0007`) **or differ** after renumbering—always use an explicit relative path to the plan file.
-- **Next id:** highest four-digit prefix among `NNNN-*.md` here (currently **`0007`** for **Settings: Integrations**); the next new spec is **`0008`**.
+- **Next id:** highest four-digit prefix among `NNNN-*.md` here (currently **`0008`** for **Cypress mock data for Integrations**); the next new spec is **`0009`**.
 - Repo-wide overview: [`../AGENTS.md`](../AGENTS.md).
