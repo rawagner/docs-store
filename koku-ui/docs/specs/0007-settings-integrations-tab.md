@@ -73,6 +73,11 @@ The on-prem Cost Management **Settings** page exposes a federated **Sources** mi
 - Verify **offset/limit** (or paginator query params) match Koku **list** pagination (`koku/api/common/pagination.py`, `ListPaginator`) and `meta.count` drives the PatternFly **Pagination** component.
 - **Tests:** Redux or API mock — page 2 requests correct offset; optional **Cypress** with seeded ≥11 rows.
 
+### R11 — Confirmation modals (warning title icon)
+
+- **Destructive or exit confirmations** (e.g. **Remove integration**, **Exit** wizard while adding an integration) should show a **warning** icon in the **modal title**, aligned with **sources-ui** (e.g. `ExclamationTriangleIcon` + `Icon status="warning"` on legacy modals).
+- **koku-ui-sources** uses PatternFly v6 **`ModalHeader`** with **`titleIconVariant="warning"`** for those dialogs (same visual intent as sources-ui; no duplicate custom icon markup required).
+
 ### R10 — List empty state (zero integrations)
 
 - When the list has **no integrations** and no active filter, the in-card **get started** view must **not** use a large **plus circle** (or similar hero icon). Copy should match product language and align like other settings “get started” patterns.

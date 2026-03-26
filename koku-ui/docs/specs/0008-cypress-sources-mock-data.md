@@ -59,10 +59,8 @@ Do not remove or weaken **`SourcesPage.test.tsx`** / **`SourceDetail.test.tsx`**
 
 ## Implementation notes (non-normative)
 
-- Prefer a small module under `apps/koku-ui-onprem/cypress/` (e.g. `fixtures/` or `support/`) for **`makeSources(count)`** or equivalent.
-- Extend or add a command (e.g. `interceptSourcesWithDataset`) alongside existing `interceptSourcesCRUD` in `cypress/support/commands.ts`.
-- Add or extend specs under `cypress/e2e/sources/`.
-- **Run locally:** `npm run test:cypress:open` from `apps/koku-ui-onprem` with the dev server running.
+- **Implemented:** `cypress/support/sourcesDataset.ts` (`buildSourcesDataset`), shared filtering in `commands.ts` (`filterSortPaginateSources`, `interceptSourcesWithDataset`), and the **Integrations table — large mocked dataset** `describe` in `cypress/e2e/sources/sources.cy.ts`.
+- **Run locally:** `npm run test:cypress:open` from `apps/koku-ui-onprem` with the dev server running — see `apps/koku-ui-onprem/README.md` (Cypress section).
 
 ## Out of scope
 
@@ -75,3 +73,21 @@ Do not remove or weaken **`SourcesPage.test.tsx`** / **`SourceDetail.test.tsx`**
 - On-prem Cypress config: `koku-ui/apps/koku-ui-onprem/cypress/cypress.config.ts`
 - Existing Integrations E2E: `koku-ui/apps/koku-ui-onprem/cypress/e2e/sources/sources.cy.ts`
 - Intercept helpers: `koku-ui/apps/koku-ui-onprem/cypress/support/commands.ts`
+
+## Diagram (mock data flow)
+
+```mermaid
+sequenceDiagram
+  participant CY as Cypress spec
+  participant BR as Browser (koku-ui-onprem)
+  participant R as cy.intercept
+  participant DS as buildSourcesDataset / mutable array
+
+  CY->>BR: visit Settings → Integrations
+  CY->>R: interceptSourcesWithDataset registers GET/PATCH/...
+  BR->>R: GET /sources/?offset&limit&name=...
+  R->>DS: filterSortPaginateSources
+  DS-->>R: { data, meta.count }
+  R-->>BR: 200 JSON (no real Koku)
+  BR-->>CY: table rows / pagination / search assertions
+```

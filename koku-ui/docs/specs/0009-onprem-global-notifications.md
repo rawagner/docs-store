@@ -10,59 +10,101 @@ related:
 
 **Implementation plan:** [0009-onprem-global-notifications.md](../plans/0009-onprem-global-notifications.md)
 
-**Context:** Design discussion and alignment with console.redhat.com behavior; session transcript [c9b3fb5d-0b61-4e6b-bde0-566dda48ef6b](c9b3fb5d-0b61-4e6b-bde0-566dda48ef6b).
+## Context
 
-## Problem
+On **console.redhat.com**, async actions often use **Red Hat Insights** `frontend-components-notifications` (toast-style alerts). **koku-ui-onprem** has no Insights chrome; federated MFEs (**HCCM**, **koku-ui-sources**, **ROS**) still need **one** shared notification surface and **parity** with SaaS patterns where reasonable.
 
-- **Integrations** pause/resume failures today use **inline** PatternFly `Alert` on `SourceDetail` and `SourcesPage`, with a **shared** title (“Could not pause or resume…”). That is **ambiguous** (which action failed) and **reflows** the page when the alert appears.
-- On **console.redhat.com**, async actions often surface through **host notifications** (Red Hat Insights frontend-components notifications). On **on-prem** there is **no** `console.redhat.com` notification service or notification center.
-- Notifications must be **global across MFEs** (any remote loaded by `koku-ui-onprem`), not only `koku-ui-sources`.
+## Problem (historical)
 
-## Goals
+- Integrations pause/resume errors previously used **inline** PatternFly `Alert`, which reflowed content and shared ambiguous titles.
+- **Nested** `NotificationsProvider` instances (host + remote) would use **different** stores, so toasts from an MFE might not render.
 
-1. **Parity with console.redhat.com semantics:** surface **action errors** in a **non-blocking**, **toast-style** channel comparable to `useAddNotification` / Insights notifications (variant, title, description, dismissable), without depending on Insights chrome infrastructure on-prem.
-2. **Stable layout:** avoid pushing primary page content down for transient failures.
-3. **One shell-level integration point** so **HCCM**, **Sources**, **ROS**, and future remotes share the same mechanism.
-4. **Conserved behavior:** same **information** users would get on console (API error detail where available); **clearer** titles where the product previously used a combined pause/resume string.
+**Current implementation** addresses this with a **host-only** provider, a **`window` bridge** for federated bundles (separate webpack runtimes), and **toast** success/error paths in `koku-ui-sources` (`SourcesPage`, `SourceDetail`).
 
-## Non-goals (v1)
+## Goals (unchanged)
 
-- Full **notification drawer** with persistent history (PatternFly [toast + drawer demo](https://www.patternfly.org/components/alert/react-demos/alert-group-toast-with-notification-drawer/#te-policy-alert) includes an optional drawer; defer unless product asks).
-- Replacing **every** inline `Alert` in the tree (e.g. form validation, paused-state warnings); scope v1 to **async action failures** and similar **ephemeral** errors called out in the plan.
+1. **Non-blocking** toasts (variant, title, description, dismiss) comparable to Insights notifications.
+2. **Stable layout** — no inline danger alerts for transient pause/resume failures in the primary content column.
+3. **One shell-level integration point** for all remotes loaded by `koku-ui-onprem`.
+4. **Clear titles** for pause vs resume (and API detail in description where available).
 
-## Decision (approach)
+## As-built architecture
 
-### 1. Insights-compatible façade
+### Packages and roles
 
-Mirror the **existing koku-ui / sources-ui wiring**:
+| Piece | Location | Role |
+|-------|----------|------|
+| Host shell | `apps/koku-ui-onprem` | `ScalprumProvider`, `NotificationsProvider` + `createStore()`, **bridge** registration |
+| Bridge API | `libs/ui-lib/src/onPremNotificationsHost.ts` | `setOnPremNotificationsHostFlag`, `registerOnPremAddNotification`, `useOnPremAddNotification` |
+| Federated MFEs | `koku-ui-sources`, etc. | Call `useOnPremAddNotification()` — **not** `@redhat-cloud-services/.../hooks` |
+| HCCM | `apps/koku-ui-hccm/src/app.tsx` | When `isOnPremNotificationsHost()` is true, **skips** inner `NotificationsProvider` (no duplicate store) |
 
-- `NotificationsProvider` + `createStore()` + [`NotificationPortal`](https://github.com/RedHatInsights/frontend-components/blob/master/packages/notifications/doc/notifications.md) pattern as used in `koku-ui-hccm` `appEntry.tsx` / `app.tsx` and `sources-ui` `App.js`.
-- Expose the **same hook surface** (`useAddNotification`, `useRemoveNotification`, etc.) and **payload shape** already typed in `apps/koku-ui-hccm/src/utils/notification.tsx` (`title`, `variant`, `description`, …).
+### Why not `useAddNotification` inside federated remotes?
 
-**On-prem implementation options** (choose one in implementation; both satisfy the spec):
+Webpack can **duplicate** `@redhat-cloud-services/frontend-components-notifications`. Hooks may then resolve to a **different** `NotificationsContext` than the host `NotificationsProvider`, so `addNotification` from the hook can be a **no-op**.
 
-- **A)** Use the **real** `@redhat-cloud-services/frontend-components-notifications` provider + portal at the **on-prem host** with a **singleton** notifications store, **or**
-- **B)** A **thin compat** module (PF `AlertGroup` **toast** + React context) that implements the **same** hook contracts and maps payloads to PatternFly toasts.
+**Mitigation:** the host registers **`notificationsStore.addNotification`** (the **same** object passed to `NotificationsProvider`) on `window`, keyed as `__KOKU_ONPREM_ADD_NOTIFICATION_BRIDGE__`. Remotes call that function via `useOnPremAddNotification`.
 
-Either way, **app code** imports a **single façade** (e.g. under `libs/`) so SaaS vs on-prem differs only at the **shell**, not in feature code.
+### Why not clear the bridge on unmount?
 
-### 2. Mount once at the host
+**React 18 Strict Mode** runs `useLayoutEffect` → cleanup → `useLayoutEffect` again. If cleanup called `registerOnPremAddNotification(undefined)`, the window bridge was **cleared** between passes and toasts could **silently fail** (including in Cypress). The bridge effect **does not** unregister on cleanup.
 
-- **`koku-ui-onprem`** wraps the federated tree with the provider + portal (equivalent to placing `NotificationPortal` next to the app shell, as in HCCM `appEntry.tsx`).
-- **`ScalprumProvider`** already supports an `api` object (`App.tsx` today passes `api={{}}`). Optionally expose **imperative** `push` helpers on `api` for non-React callers; **React** code should prefer **hooks** from the façade for parity with HCCM.
+### Portal placement
 
-### 3. Avoid nested / duplicate providers
+`NotificationsProvider` from Insights **already renders** `NotificationPortal` as its first child. The host does **not** add a second `NotificationPortal` (avoids duplicate portals on the same store).
 
-When HCCM (or another MFE) runs **inside** the on-prem host, **do not** stack a **second** `NotificationsProvider` with a **separate** store, or on-prem will **not** share global toasts with other remotes. Use a **build-time or runtime branch** (e.g. on-prem host present) to **skip** inner provider + inner portal, or **lift** provider + portal **only** to the host.
+### Auto-dismiss delay
 
-*Note:* An earlier analysis in transcript [c9b3fb5d-0b61-4e6b-bde0-566dda48ef6b](c9b3fb5d-0b61-4e6b-bde0-566dda48ef6b) suggested a viewport region in `sourcesPageWrapper`; the **agreed** direction is **host-level** global notifications so **all** MFEs participate, not only Sources.
+- **Upstream default:** Insights `Notification` uses **`dismissDelay`** (ms); default **8000** if omitted (`DEFAULT_DELAY` in the notifications package).
+- **Exported constant:** `INSIGHTS_NOTIFICATION_DEFAULT_DISMISS_MS` (= **8000**) in `libs/ui-lib/src/onPremNotificationsHost.ts`.
+- **Per-toast:** callers may pass **`dismissDelay`** on the payload (same name as Insights).
+- **Host default:** `OnPremNotificationsBridge` accepts optional **`defaultDismissDelayMs`** to override the default for all toasts that omit `dismissDelay` (not wired to env in code; extend the host if product needs build-time configuration).
 
-### 4. Pause / resume (and similar) copy
+### Mermaid — host vs federated runtime
 
-- Use **action-specific** titles (e.g. could not **pause** vs could not **resume**) in the **toast** payload; keep **body** from `getApiErrorMessage` (or product fallback) to match current error detail behavior.
+```mermaid
+flowchart TB
+  subgraph Host["koku-ui-onprem (webpack runtime A)"]
+    SP[ScalprumProvider]
+    NP[NotificationsProvider + createStore]
+    BR[OnPremNotificationsBridge]
+    NP --> BR
+    BR -->|"registerOnPremAddNotification(store.addNotification)"| WIN["window.__KOKU_ONPREM_ADD_NOTIFICATION_BRIDGE__"]
+    NP --> NPchild[NotificationPortal inside provider]
+  end
+
+  subgraph Remote["koku-ui-sources (webpack runtime B)"]
+    SP --> SC[ScalprumComponent scope=sources]
+    SC --> SPG[SourcesPage / SourceDetail]
+    SPG --> HOOK["useOnPremAddNotification()"]
+    HOOK -->|"read window + invoke"| WIN
+  end
+```
+
+### Mermaid — HCCM under host (no duplicate provider)
+
+```mermaid
+flowchart LR
+  HOST[koku-ui-onprem App]
+  HOST --> NP[NotificationsProvider single store]
+  HOST --> HCCM[koku-ui-hccm RootApp]
+  HCCM --> COND{isOnPremNotificationsHost?}
+  COND -->|yes| ROUTES[Routes only]
+  COND -->|no| INNER[NotificationsProvider + Routes]
+  NP -.->|context for shell| NOTE[Toasts render via host portal]
+```
+
+## Decision (approach) — implementation notes
+
+1. **Real** `@redhat-cloud-services/frontend-components-notifications` on the host (**option A** from original spec); no separate PF-only compat layer in v1.
+2. **Federated app code** uses **`useOnPremAddNotification`** from `@koku-ui/ui-lib/onPremNotificationsHost` (not Insights hooks directly).
+3. **`ScalprumProvider` `api`** remains `{}` unless a future task adds imperative helpers.
+
+## Pause / resume copy
+
+Action-specific titles and API error detail in the toast body (`getApiErrorMessage` / fallbacks) — see `koku-ui-sources` messages `pauseToggleErrorTitle`, `resumeToggleErrorTitle`, success titles, etc.
 
 ## References
 
-- PatternFly: [Alert group toast (with optional drawer demo)](https://www.patternfly.org/components/alert/react-demos/alert-group-toast-with-notification-drawer/#te-policy-alert)
 - Insights: [notifications package doc](https://github.com/RedHatInsights/frontend-components/blob/master/packages/notifications/doc/notifications.md)
-- Related product spec: [0007-settings-integrations-tab.md](./0007-settings-integrations-tab.md)
+- Related: [0007-settings-integrations-tab.md](./0007-settings-integrations-tab.md)

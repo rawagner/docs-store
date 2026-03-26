@@ -80,10 +80,10 @@
 - **Create or modify:** `apps/koku-ui-onprem/cypress/e2e/sources/sources.cy.ts` (new `describe` block) or **`sources-pagination.cy.ts`** if separation is clearer.
 
 **Cases (minimum):**
-- [ ] **Dense table:** `interceptSourcesWithDataset({ total: 47 })` → assert first page shows expected first row name; assert row count ≤ `perPage` (use stable selectors: table rows).
-- [ ] **Next page:** click pagination **next** (PatternFly pagination — use role/name or `data-ouia` if present); assert a row name that should only appear on page 2 (compute expected index from deterministic factory).
-- [ ] **Search:** type a substring that matches a **subset** of names; assert a visible name and that total count in pagination area reflects mock `meta.count` if exposed in UI (or assert absence of non-matching names).
-- [ ] **Detail:** from list, open **View details** for a known `uuid`/name; assert detail heading matches.
+- [x] **Dense table:** `interceptSourcesWithDataset({ total: 47 })` → assert first page shows expected first row name; assert row count ≤ `perPage` (use stable selectors: table rows).
+- [x] **Next page:** click pagination **next** (PatternFly pagination — use role/name or `data-ouia` if present); assert a row name that should only appear on page 2 (compute expected index from deterministic factory).
+- [x] **Search:** type a substring that matches a **subset** of names; assert a visible name and that total count in pagination area reflects mock `meta.count` if exposed in UI (or assert absence of non-matching names).
+- [x] **Detail:** from list, open **View details** for a known `uuid`/name; assert detail heading matches.
 
 **Commands:** `cy.loadApiInterceptors()`, `cy.interceptSourcesWithDataset()`, `navigateToIntegrationsTab()` pattern from existing spec.
 
@@ -94,7 +94,7 @@
 ## Task 5: Documentation and CI hygiene
 
 **Files:**
-- **Modify:** `apps/koku-ui-onprem/README.md` or `cypress/README.md` if present — one paragraph: how to run Cypress with large mock data.
+- [x] **`apps/koku-ui-onprem/README.md`** — section **Cypress (Integrations / Settings)** documents `test:cypress:open`, `test:cypress`, and mock helpers (`interceptSourcesWithDataset`, `sourcesDataset`, `filterSortPaginateSources` in `commands.ts`).
 
 **Verify:** New contributors can run `test:cypress:open` and see populated Integrations.
 

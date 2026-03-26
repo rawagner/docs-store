@@ -4,52 +4,48 @@
 
 ## Objective
 
-Implement **shell-level** notifications on `koku-ui-onprem` with an **Insights-compatible** façade, then **migrate** Integrations **pause/resume** (and similar) error handling from **inline** `Alert` to **`useAddNotification`** (or equivalent), preserving **error detail** and improving **titles**, while **aligning** on-prem behavior with **console.redhat.com** patterns.
+Implement **shell-level** notifications on `koku-ui-onprem` with an **Insights-compatible** stack, then migrate Integrations **pause/resume** (and similar) from **inline** `Alert` to **toasts**, preserving **error detail** and **clearer** titles.
 
 ## Prerequisites
 
-- Read spec [0009](../specs/0009-onprem-global-notifications.md) (nested provider pitfall, façade, Scalprum `api`).
+- Read spec [0009](../specs/0009-onprem-global-notifications.md) (bridge, nested provider pitfall, dismiss delay).
 
 ## Tasks
 
 ### 1. Façade module (`libs/`)
 
-- [ ] Add a small **`@koku-ui/...`** (or `libs/*`) module that re-exports:
-  - `NotificationsProvider`, portal component, `createStore` (if using real Insights package), and hooks **or** compat implementations matching the same **exports** used by HCCM / `apps/koku-ui-hccm/src/utils/notification.tsx`.
-- [ ] Document **import path** for app code (single entry; no direct `@redhat-cloud-services/frontend-components-notifications` in MFEs except where unavoidable during migration).
+- [x] **`libs/ui-lib/src/onPremNotificationsHost.ts`** — `setOnPremNotificationsHostFlag`, `registerOnPremAddNotification`, `useOnPremAddNotification`, types, `INSIGHTS_NOTIFICATION_DEFAULT_DISMISS_MS`.
+- [x] **Import path for MFEs:** `@koku-ui/ui-lib/onPremNotificationsHost` (not Insights `useAddNotification` in federated bundles).
 
 ### 2. On-prem host (`koku-ui-onprem`)
 
-- [ ] Mount **global** notifications: **provider + portal** at the root (alongside `ScalprumProvider` / `AppLayout`), with **one** store instance.
-- [ ] Optionally populate `ScalprumProvider` **`api`** with imperative helpers that delegate to the same store (for parity with “chrome” injection patterns).
-- [ ] Verify **z-index** / DOM placement so toasts are not clipped by `Page` / sidebar.
+- [x] **`NotificationsProvider` + `createStore()`** at root under `ScalprumProvider`; **one** store; **`OnPremNotificationsBridge`** registers `store.addNotification` (not the hooks API — avoids duplicate-package context mismatch).
+- [ ] Optionally populate `ScalprumProvider` **`api`** with imperative helpers (deferred).
+- [x] Portal via **Insights `NotificationsProvider`** (single portal; no duplicate `<NotificationPortal />` in host).
 
 ### 3. HCCM on-prem / federated path
 
-- [ ] When loaded under on-prem host, **avoid duplicate** `NotificationsProvider` + `NotificationPortal` (see spec). Prefer **conditional** in `app.tsx` / `appEntry.tsx` or build flag.
-- [ ] Confirm **standalone** HCCM / SaaS build still uses **existing** provider + portal (no regression).
+- [x] **`isOnPremNotificationsHost()`** in `koku-ui-hccm/src/app.tsx` skips inner `NotificationsProvider` when hosted.
+- [ ] Confirm **standalone** HCCM / SaaS regression manually when touching shared files (ongoing).
 
 ### 4. `koku-ui-sources` — pause / resume
 
-- [ ] Replace inline **`sources-pause-toggle-error`** `Alert` paths in:
-  - `SourceDetail.tsx`
-  - `SourcesPage.tsx`
-  with **`addNotification`** (`variant: 'danger'` or PF-aligned variant) and **action-specific** titles.
-- [ ] Remove obsolete i18n keys if nothing else references the generic combined title; add keys for **pause** vs **resume** failure titles.
-- [ ] Update unit tests that asserted on inline alert / testid; assert **notification** dispatch or visible toast region per chosen test strategy.
+- [x] **`SourcesPage.tsx` / `SourceDetail.tsx`** — `useOnPremAddNotification`, action-specific titles, danger toasts on error.
+- [x] i18n keys for pause/resume success and error titles.
+- [x] Jest mocks for `@koku-ui/ui-lib/onPremNotificationsHost`; unit tests updated.
 
 ### 5. Follow-ups (same mechanism)
 
-- [ ] Inventory other **async kebab / modal** failures in `koku-ui-sources` that still use inline danger `Alert` for **transient** errors; migrate incrementally using the façade.
-- [ ] Optionally align **`sources-ui`** standalone app with the same façade for long-term consistency (out of scope if product only ships koku-ui MFE).
+- [ ] Inventory other async flows still using inline danger `Alert` for transient errors.
+- [ ] Optional **sources-ui** alignment (out of scope if product only ships koku-ui MFE).
 
 ### 6. Verification
 
-- [ ] **On-prem:** trigger pause/resume failure → **toast** appears, **no** content jump; title matches **attempted** action.
-- [ ] **SaaS / console:** regression pass on Settings → Integrations (HCCM-hosted Sources) if touch points changed.
-- [ ] **a11y:** toast dismiss control and live region behavior acceptable (PF defaults).
+- [x] **On-prem:** Cypress `sources.cy.ts` — pause/resume/danger toasts; large dataset tests.
+- [ ] **SaaS / console:** regression pass when changing shared HCCM paths.
+- [ ] **a11y:** spot-check toast dismiss and live region (PF defaults).
 
 ## Out of scope (unless pulled in)
 
 - Notification **drawer** / history.
-- Changing **successful** pause/resume UX (only error surfacing here).
+- Build-time env var for default dismiss delay (supported via **`defaultDismissDelayMs`** prop on bridge if product asks).
