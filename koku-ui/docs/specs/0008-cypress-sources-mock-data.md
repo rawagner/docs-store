@@ -1,12 +1,12 @@
 ---
-status: draft
+status: accepted
 date: 2026-03-26
-plan: null
+plan: ../plans/0008-cypress-sources-mock-data.md
 ---
 
 # Cypress mock data for Integrations list and detail
 
-**Paired implementation plan:** To be added under [`../plans/`](../plans/AGENTS.md) when work is scheduled (link here as `../plans/NNNN-<slug>.md`).
+**Implementation plan:** [0008-cypress-sources-mock-data.md](../plans/0008-cypress-sources-mock-data.md)
 
 ## Context
 
